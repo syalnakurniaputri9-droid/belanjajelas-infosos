@@ -1,0 +1,20 @@
+{
+  "name": "BelanjaJelas",
+  "short_name": "BelanjaJelas",
+  "description": "Toko online contoh yang jujur dan ramah pemula maupun lansia.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8f7",
+  "theme_color": "#95002a",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

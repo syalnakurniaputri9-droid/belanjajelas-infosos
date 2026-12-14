@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BelanjaJelas</title>
+  <meta name="description" content="Mini app contoh toko online BelanjaJelas yang ramah pemula dan lansia. Pengguna memilih produk, mendengar ringkasannya, melihat total bayar di checkout, dan mengatur privasi. Ada Mode Mudah dengan teks besar.">
+  <meta name="theme-color" content="#95002a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Red+Hat+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased"><div class="screen" id="s1">
+  <div id="app-shell" class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top Header (Destination Group) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+        </div>
+        <div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">BelanjaJelas</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary block">E-commerce Jujur &amp; Ramah</span>
+        </div>
+      </div>
+      <a href="#s4" class="inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">help_outline</span>
+        <span data-design-text-token="label-sm">Panduan</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Mode Mudah (Accessibility & Digital Literacy Control) -->
+      <section aria-label="Pengaturan Mode Mudah">
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md w-full p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mode Mudah (Teks Besar)</span>
+            <span data-design-text-token="body-md" id="easy-mode-desc" class="font-body text-body-md text-light-on-surface-variant">Perbesar tulisan dan tampilkan info inti saja.</span>
+          </div>
+          <button id="easy-mode-btn" type="button" role="switch" aria-checked="false" aria-describedby="easy-mode-desc" class="relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-light-surface-container-highest border border-light-outline transition-colors duration-state-change ease-state-change">
+            <span id="easy-mode-thumb" class="inline-block w-6 h-6 rounded-full bg-light-on-surface-variant translate-x-1 transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </label>
+      </section>
+
+      <!-- Clean Search Bar with Voice Support -->
+      <section aria-label="Pencarian produk">
+        <div class="flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md min-h-[52px]">
+          <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="search-input" type="search" placeholder="Cari beras, alat dapur, atau batik..." class="flex-1 bg-transparent border-0 focus:ring-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant p-0">
+          <button id="voice-btn" type="button" aria-label="Cari dengan suara" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary">
+            <span class="material-symbols-outlined">mic</span>
+          </button>
+        </div>
+        <p id="voice-status" class="font-body text-body-md text-light-secondary mt-gutter-xs" hidden>
+          <span data-design-text-token="body-md">Contoh suara aktif: menampilkan kebutuhan pokok &amp; rumah tangga.</span>
+        </p>
+      </section>
+
+      <!-- Simple 4-Category Filter Chips -->
+      <section aria-label="Kategori pilihan">
+        <div class="flex items-center justify-between mb-gutter-sm">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">Produk Terverifikasi</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">Harga Total Jelas</span>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-sm" role="tablist" aria-label="Filter kategori">
+          <button type="button" data-cat="semua" class="cat-chip min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-sm px-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Semua</span>
+          </button>
+          <button type="button" data-cat="sembako" class="cat-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm px-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Sembako</span>
+          </button>
+          <button type="button" data-cat="dapur" class="cat-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm px-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Dapur</span>
+          </button>
+          <button type="button" data-cat="pakaian" class="cat-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm px-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Pakaian</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Honest Product List (No misleading "mulai Rp 100" bait, no cluttered badges) -->
+      <section aria-label="Daftar produk" class="grid grid-cols-1 gap-gutter-md" id="product-list">
+
+        <!-- Product 1 -->
+        <a href="#s2" data-category="sembako" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="product-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <div class="flex gap-gutter-md items-start">
+            <img src="assets/images/beras-thumb.png" alt="Beras Organik Cianjur kemasan 5kg" class="w-24 h-24 rounded-md object-cover shrink-0 bg-light-surface-container-low">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-light-tertiary text-body-md" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">Toko Terverifikasi</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="product-title font-title text-title-md text-light-on-surface text-balance">Beras Organik Cianjur 5kg</h2>
+              <p data-design-text-token="mono-md" class="product-price font-mono text-mono-md text-light-on-surface tabular-nums">Rp 89.000</p>
+              <p data-design-text-token="body-md" class="product-extra font-body text-body-md text-light-on-surface-variant">Ongkir estimasi Rp 15.000 · Bisa COD cek dulu</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Product 2 -->
+        <a href="#s2" data-category="dapur" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="product-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <div class="flex gap-gutter-md items-start">
+            <img src="assets/images/blender-thumb.png" alt="Blender Dapur Ringkas 350W" class="w-24 h-24 rounded-md object-cover shrink-0 bg-light-surface-container-low">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-light-tertiary text-body-md" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">Garansi Resmi 1 Tahun</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="product-title font-title text-title-md text-light-on-surface text-balance">Blender Dapur Ringkas 350W</h2>
+              <p data-design-text-token="mono-md" class="product-price font-mono text-mono-md text-light-on-surface tabular-nums">Rp 245.000</p>
+              <p data-design-text-token="body-md" class="product-extra font-body text-body-md text-light-on-surface-variant">Ongkir estimasi Rp 18.000 · Retur gratis 7 hari</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Product 3 -->
+        <a href="#s2" data-category="pakaian" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="product-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <div class="flex gap-gutter-md items-start">
+            <img src="assets/images/kemeja-thumb.png" alt="Kemeja Batik Katun Halus" class="w-24 h-24 rounded-md object-cover shrink-0 bg-light-surface-container-low">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-light-tertiary text-body-md" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">UMKM Solo Terverifikasi</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="product-title font-title text-title-md text-light-on-surface text-balance">Kemeja Batik Katun Halus</h2>
+              <p data-design-text-token="mono-md" class="product-price font-mono text-mono-md text-light-on-surface tabular-nums">Rp 165.000</p>
+              <p data-design-text-token="body-md" class="product-extra font-body text-body-md text-light-on-surface-variant">Ongkir estimasi Rp 12.000 · Panduan ukuran jelas</p>
+            </div>
+          </div>
+        </a>
+
+      </section>
+    </main>
+
+    <!-- Shared Bottom Navigation (Destination Group) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm grid grid-cols-3 gap-gutter-xs">
+      <a href="#s1" aria-current="page" class="flex flex-col items-center justify-center min-h-[52px] rounded-md bg-light-surface-container-low text-light-primary">
+        <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="#s3" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Checkout</span>
+      </a>
+      <a href="#s4" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Privasi</span>
+      </a>
+    </nav>
+  </div>
+
+  
+
+
+</div><div class="screen" id="s2" hidden>
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header (Task Flow / Detail) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="#s1" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Detail Produk Jujur</h1>
+      <div class="w-12"></div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Product Image & Verified Seller Badge -->
+      <section class="flex flex-col gap-gutter-md">
+        <img src="assets/images/beras-detail.png" alt="Beras Organik Cianjur 5kg" class="w-full h-56 object-cover rounded-lg border border-light-outline-variant bg-light-surface-container-low">
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-tertiary text-body-md" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">Koperasi Tani Cianjur · Toko Terverifikasi</span>
+          </div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Beras Organik Cianjur Pulen</h2>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="detail-price" data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">Rp 89.000</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Harga pas, bukan harga pancingan</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audio Accessibility Helper -->
+      <section aria-label="Bantuan suara">
+        <button id="speak-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container">
+          <span class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+          <span id="speak-label" data-design-text-token="label-lg">Bacakan Info Produk</span>
+        </button>
+        <p id="speak-feedback" class="font-body text-body-md text-light-secondary mt-gutter-xs text-center" hidden>
+          <span data-design-text-token="body-md">Sedang membacakan ringkasan produk dengan suara jelas...</span>
+        </p>
+      </section>
+
+      <!-- Variant Picker (Clear single-price selection) -->
+      <section aria-label="Pilih ukuran kemasan" class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pilih Ukuran Kemasan</h3>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-price="Rp 89.000" data-weight="5 kg" class="variant-btn min-h-[48px] px-gutter-md rounded-lg bg-light-surface-container-low border-2 border-light-primary text-light-on-surface font-label text-label-lg flex items-center justify-between">
+            <span data-design-text-token="label-lg">5 kg</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">Rp 89.000</span>
+          </button>
+          <button type="button" data-price="Rp 39.000" data-weight="2 kg" class="variant-btn min-h-[48px] px-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg flex items-center justify-between">
+            <span data-design-text-token="label-lg">2 kg</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">Rp 39.000</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Plain Language Summary ("Ringkasan Jelas") -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-light-tertiary" aria-hidden="true">fact_check</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ringkasan Jelas</h3>
+        </header>
+        <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-tertiary shrink-0" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-md">Panen baru bulan ini, tanpa pemutih atau pewangi buatan.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-tertiary shrink-0" aria-hidden="true">local_shipping</span>
+            <span data-design-text-token="body-md">Ongkos kirim estimasi Rp 15.000 (tiba 2–3 hari).</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-tertiary shrink-0" aria-hidden="true">assignment_return</span>
+            <span data-design-text-token="body-md">Bisa dikembalikan gratis dalam 7 hari jika kemasan rusak.</span>
+          </li>
+        </ul>
+      </article>
+
+    </main>
+
+    <!-- Sticky Action Footer -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm">
+      <a href="#s3" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+        <span id="cta-text" data-design-text-token="label-lg">Lanjut ke Checkout (Rp 89.000)</span>
+      </a>
+    </footer>
+  </div>
+
+  
+
+
+</div><div class="screen" id="s3" hidden>
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header (Task Flow / Checkout) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="#s2" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Detail Produk" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Checkout Transparan</h1>
+      <div class="w-12"></div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Trust Banner: Zero Dark Patterns -->
+      <section class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-light-tertiary shrink-0" aria-hidden="true">verified_user</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Tanpa Centang Otomatis</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Semua biaya tambahan dalam posisi mati. Anda hanya membayar apa yang Anda pilih sendiri.</span>
+        </div>
+      </section>
+
+      <!-- Order Item Summary -->
+      <section aria-label="Barang yang dibeli" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+        <img src="assets/images/beras-thumb.png" alt="Beras Organik Cianjur 5kg" class="w-16 h-16 rounded-md object-cover shrink-0">
+        <div class="flex-1 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Beras Organik Cianjur 5kg</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">1 barang · Koperasi Tani Cianjur</span>
+        </div>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 89.000</span>
+      </section>
+
+      <!-- Optional Add-ons (Default OFF - Anti Dark Pattern) -->
+      <section aria-label="Pilihan tambahan opsional" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Tambahan Opsional (Default Mati)</h2>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md w-full p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Proteksi Kerusakan (+Rp 3.500)</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ganti rugi penuh jika kemasan sobek di jalan.</span>
+          </div>
+          <button type="button" data-addon-price="3500" data-addon-name="Proteksi Kerusakan" role="switch" aria-checked="false" class="addon-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-light-surface-container-highest border border-light-outline transition-colors duration-state-change">
+            <span class="addon-thumb inline-block w-6 h-6 rounded-full bg-light-on-surface-variant translate-x-1 transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md w-full p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Donasi Sosial (+Rp 2.000)</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sukarela untuk program pangan lokal.</span>
+          </div>
+          <button type="button" data-addon-price="2000" data-addon-name="Donasi Sosial" role="switch" aria-checked="false" class="addon-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-light-surface-container-highest border border-light-outline transition-colors duration-state-change">
+            <span class="addon-thumb inline-block w-6 h-6 rounded-full bg-light-on-surface-variant translate-x-1 transition-transform duration-state-change"></span>
+          </button>
+        </label>
+      </section>
+
+      <!-- Payment Method with Plain-Language Explainer -->
+      <section aria-label="Metode pembayaran" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Metode Pembayaran</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-pay="QRIS (Bebas Biaya Admin)" class="pay-option w-full p-gutter-md rounded-lg bg-light-surface-container-low border-2 border-light-primary text-left flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface block">QRIS (Semua E-Wallet &amp; Bank)</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Bayar instan tanpa biaya admin tambahan.</span>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">radio_button_checked</span>
+          </button>
+
+          <button type="button" data-pay="COD Cek Dulu" class="pay-option w-full p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-left flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface block">COD (Bayar di Tempat + Hak Cek)</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Buka paket di depan kurir sebelum membayar.</span>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Upfront Itemized Cost Breakdown -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rincian Biaya Utuh</h2>
+        <div class="flex justify-between font-body text-body-md text-light-on-surface-variant">
+          <span data-design-text-token="body-md">Harga barang</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 89.000</span>
+        </div>
+        <div class="flex justify-between font-body text-body-md text-light-on-surface-variant">
+          <span data-design-text-token="body-md">Ongkos kirim reguler</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 15.000</span>
+        </div>
+        <div class="flex justify-between font-body text-body-md text-light-on-surface-variant">
+          <span data-design-text-token="body-md">Biaya layanan tetap</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 1.000</span>
+        </div>
+        <div id="addon-summary-row" class="flex justify-between font-body text-body-md text-light-on-surface-variant" hidden>
+          <span data-design-text-token="body-md">Tambahan pilihan Anda</span>
+          <span id="addon-summary-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 0</span>
+        </div>
+        <div class="border-t border-light-outline-variant pt-gutter-sm flex justify-between items-baseline">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Total Bayar</span>
+          <span id="total-price" data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">Rp 105.000</span>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Sticky Action Footer -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm">
+      <button id="pay-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+        <span id="pay-btn-label" data-design-text-token="label-lg">Bayar Total Rp 105.000</span>
+      </button>
+    </footer>
+  </div>
+
+  
+
+
+</div><div class="screen" id="s4" hidden>
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top Header (Destination Group) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+        </div>
+        <div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">BelanjaJelas</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary block">E-commerce Jujur &amp; Ramah</span>
+        </div>
+      </div>
+      <a href="#s1" class="inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-light-primary" aria-hidden="true">storefront</span>
+        <span data-design-text-token="label-sm">Belanja</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Privacy-First Controls -->
+      <section aria-label="Pengaturan privasi pengguna" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">Kontrol Privasi Anda</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Aplikasi hanya meminta data yang benar-benar dibutuhkan untuk mengirim barang.</p>
+        </div>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md w-full p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Lokasi Hanya Saat Kirim</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Alamat tidak dilacak saat aplikasi ditutup.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" class="priv-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-light-primary border border-light-primary transition-colors duration-state-change">
+            <span class="priv-thumb inline-block w-6 h-6 rounded-full bg-light-on-primary translate-x-7 transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md w-full p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Iklan Personalisasi</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Default mati. Riwayat belanja tidak dijual ke pengiklan.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="false" class="priv-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-light-surface-container-highest border border-light-outline transition-colors duration-state-change">
+            <span class="priv-thumb inline-block w-6 h-6 rounded-full bg-light-on-surface-variant translate-x-1 transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md w-full p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Akses Daftar Kontak</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Default mati. Tidak membaca nomor teman di ponsel Anda.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="false" class="priv-toggle relative inline-flex shrink-0 items-center w-14 h-8 rounded-full bg-light-surface-container-highest border border-light-outline transition-colors duration-state-change">
+            <span class="priv-thumb inline-block w-6 h-6 rounded-full bg-light-on-surface-variant translate-x-1 transition-transform duration-state-change"></span>
+          </button>
+        </label>
+      </section>
+
+      <!-- Panduan Pakai Singkat (3-step User Guide required by the assignment) -->
+      <section aria-label="Panduan pakai singkat" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">Panduan Pakai Singkat</h2>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">text_increase</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Nyalakan Mode Mudah</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ketuk sakelar Mode Mudah di Beranda untuk memperbesar tulisan dan menyembunyikan info rumit.</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-secondary shrink-0" aria-hidden="true">volume_up</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Dengarkan Ringkasan Produk</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Gunakan tombol &#34;Bacakan Info Produk&#34; di halaman detail untuk memahami syarat retur dan ongkir.</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-tertiary shrink-0" aria-hidden="true">receipt_long</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Periksa Rincian Biaya</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Di halaman Checkout, semua tambahan opsional mati secara bawaan sehingga total bayar selalu jujur.</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation (Destination Group) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm grid grid-cols-3 gap-gutter-xs">
+      <a href="#s1" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="#s3" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Checkout</span>
+      </a>
+      <a href="#s4" aria-current="page" class="flex flex-col items-center justify-center min-h-[52px] rounded-md bg-light-surface-container-low text-light-primary">
+        <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Privasi</span>
+      </a>
+    </nav>
+  </div>
+</div><script src="js/assets.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/product-detail.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/privacy.js"></script>
+  <script src="js/navigation.js"></script>
+</body></html>

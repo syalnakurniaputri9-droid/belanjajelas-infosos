@@ -1,0 +1,33 @@
+/* Aturan kustom BelanjaJelas (di luar Tailwind) */
+
+/* Ikon Material Symbols */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Elemen ber-atribut hidden selalu disembunyikan (dipakai untuk pindah layar) */
+[hidden] {
+  display: none !important;
+}
+
+/* Dasar halaman */
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.screen[hidden] {
+  display: none !important;
+}
